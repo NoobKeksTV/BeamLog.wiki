@@ -1,0 +1,85 @@
+# Loggen
+
+![Loggen](img/loggen.png)
+
+## Das Eingabeformular
+
+| Feld | Hinweise |
+|---|---|
+| **Rufzeichen** | Wird automatisch in Großbuchstaben gesetzt. Beim Tippen erscheinen Vorschläge aus der Stationsdatenbank und allen eigenen Logs mit Locator, Entfernung, Richtung und „schon gearbeitet“-Hinweis. |
+| **RST geg. / RST erh.** | Vorbelegt mit 59 (bzw. 599 bei CW). |
+| **Nr geg.** | Laufende Nummer, automatisch hochzählend, orange hervorgehoben. Rücksetzen über den Knopf „Nr. zurücksetzen“ oder in der Verwaltung. |
+| **Nr erh.** | Empfangene Nummer. |
+| **DOK erh.** | DOK/Ortsverband der Gegenstation – nur bei Contests mit Austausch „DOK/OV“ oder „Nummer + DOK“ (siehe unten). |
+| **Locator** | Wird aus der Stationsdatenbank vorbelegt (grau = automatisch, wird bei eigener Eingabe überschrieben). Hat ein Rufzeichen mehrere bekannte Standorte, erscheinen sie darunter zur Auswahl. |
+| **Kommentar** | Frei. |
+
+Unter dem Formular: Entfernung in km und Richtung in Grad, Dupe-Warnung („⚠ DL8NAS bereits gearbeitet um 10:12 UTC (JN59LE) – DUPE!“) und Plausibilitätshinweise (z. B. deutsches Rufzeichen mit Locator im Ausland, oder Stationsdatenbank kennt den Partner mit anderem Locator).
+
+## Austausch je Contest: Nummer, DOK oder beides
+
+Was geloggt werden muss, legt der Contest fest (Verwaltung → Contest → **Austausch**):
+
+| Austausch | Felder im Logger | Beispiel |
+|---|---|---|
+| RST + laufende Nummer | Nr geg., Nr erh. | DARC-UKW-Contest, IARU-Region-1-Contests |
+| RST + DOK/OV | DOK erh. (die Nummernfelder sind ausgeblendet) | Köln-Aachen-Contest |
+| RST + Nummer + DOK/OV | Nr geg., Nr erh., DOK erh. | Contests mit beidem |
+
+![Loggen mit DOK](img/loggen-dok.png)
+
+Der DOK wird aus der [Stationsdatenbank](Stationsdatenbank) vorbelegt (grün umrandet), sobald das Rufzeichen bekannt ist, und mit jedem QSO dort gelernt. Die Leertaste springt Rufzeichen → Nr erh. → DOK erh. → Locator; fehlt die Nummer im Contest, direkt zum DOK. Der eigene DOK steht bei der Station in den EDI-Angaben („Eigener DOK/OV bzw. Austausch“) und landet im EDI-Kopf als `PExch`; der empfangene DOK steht in der EDI-QSO-Zeile (Spalte „Exchange received“), im ADIF (`DARC_DOK`, `SRX_STRING`) und in der CSV. Die Statistikzeile zählt die verschiedenen DOKs, die Log-Prüfung warnt bei fehlendem DOK. Das Operator-Fenster zeigt das DOK-Feld statt bzw. neben den Nummern.
+
+## Ablauf mit der Tastatur
+
+- **Rufzeichen tippen → Leertaste** springt zu *Nr erh.*, gleichzeitig wird die Stationsdatenbank (und ggf. HamQTH/QRZ) abgefragt und der Locator vorbelegt.
+- **Nr erh. → Leertaste** springt zum Locator, **Locator → Leertaste** zum Kommentar.
+- **Enter** loggt, sobald Rufzeichen und Locator stehen (in *Nr erh.*, *Locator* oder *Kommentar*).
+- **Esc** leert das Formular.
+- Pfeiltasten blättern in den Vorschlägen, Enter/Tab übernimmt den markierten Vorschlag.
+
+Alle Kürzel unter [Tastenkürzel](Tastenkuerzel) oder mit F1 im Programm.
+
+## Was beim Loggen passiert
+
+Ein Doppel-QSO wird beim Tippen des Rufzeichens als rotes Banner über dem Formular angezeigt (wie im Operator-Fenster), mit Zeit und Locator des früheren QSOs.
+
+![Dupe-Hinweis](img/loggen-dupe.png)
+
+- Zeit in **UTC**, Entfernung nach WinContest-Methode (angefangene km = Punkte), Großfeld, Land (DXCC).
+- **Dupe-Erkennung** je Rufzeichen und Band: Dupes werden gespeichert, zählen aber 0 Punkte und erscheinen durchgestrichen.
+- Das Rufzeichen mit Locator landet in der **Stationsdatenbank** (siehe [Stationsdatenbank](Stationsdatenbank)).
+- Alle anderen Browser bekommen das QSO sofort (Ton „Tick“), das Operator-Fenster hebt es grün hervor.
+- Bei laufender CAT-Bridge wird die Frequenz zum QSO gespeichert (ADIF `FREQ`).
+
+## Töne
+
+🔔 im Kopf schaltet die Töne: Pling beim eigenen QSO, Brummen bei Dupe, Ping bei Chat/DM/„an mich“, Tick wenn eine andere Station loggt. Töne sind gedrosselt (max. ein Hinweiston je 1,5 s) und kommen nur aus dem Hauptfenster, nicht aus ausgepoppten Fenstern.
+
+## Karte und Antennenrichtung
+
+Die Karte unter dem Formular zeigt die eigene Station (blau), das Feld des Partners (rot) und die Richtungslinie mit Pfeil. Beschriftung: Rufzeichen, km, Grad. Kacheln kommen von OpenStreetMap (oder einem eigenen Kachelserver, Verwaltung → Karte); ohne Internet funktionieren Linien und Marker trotzdem. Mit „✈ Flugzeuge“ kommt die ADS-B-Ebene dazu, siehe [Flugzeug-Scatter](Flugzeug-Scatter).
+
+## Wertung
+
+Die Punkte folgen der Wertung des Contests (Verwaltung → Contest): Standard ist 1 Punkt je km (IARU Region 1 / DARC-UKW). Alternativ zählt jedes QSO einen festen Wert, und ein Multiplikator (Großfelder, DOKs oder beides) wird auf die Summe angewendet – z. B. „1 Punkt je QSO × DOKs“ für den Köln-Aachen-Contest. Die Statistikzeile zeigt die Gesamtwertung; Hover auf „Punkte“ zeigt Formel und Multiplikator. EDI (`CToSc`), Cabrillo (`CLAIMED-SCORE`), Scoreboard und Statistik verwenden dieselbe Wertung.
+
+## Statistikzeile
+
+Direkt unter dem Formular: QSOs, Punkte, Großfelder, Ø km, QSOs in der letzten Stunde, Dupes, ODX. Aktualisiert sich live.
+
+## Letzte QSOs, Bearbeiten, Löschen
+
+Die Liste unter der Karte zeigt die letzten QSOs mit ✎ (bearbeiten) und ✕ (löschen). Beim Bearbeiten wandern die Werte ins Formular; Punkte und Dupes werden danach neu berechnet. Der Reiter **Log** zeigt das komplette Log mit Suche und dem Knopf „Log prüfen“.
+
+## Hinweis für das Operator-Fenster
+
+Das Feld über der Karte („Hinweis für das Operator-Fenster“) schickt einen Text, z. B. die Frequenz oder „QSY 432.250“, groß an das [Operator-Fenster](Operator-Fenster). Er bleibt je Station gespeichert, bis er mit ✕ gelöscht wird.
+
+## Sprachbausteine (F2–F8)
+
+Vorformulierte Texte („CQ Contest DN2LH/P …“), die bei Tastendruck groß eingeblendet und, wenn die CAT-Bridge mit `--cw` läuft, als CW gesendet werden. F9 blendet die Makroleiste mit allen Bausteinen ein, ✎ öffnet den Editor. Platzhalter: `{mycall} {myloc} {call} {rst} {nr} {loc} {band} {nick}`.
+
+## Mehrere Operatoren
+
+Mehrere Browser können dieselbe Station bedienen; die laufende Nummer vergibt der Server, Kollisionen gibt es nicht. Wer was geloggt hat, steht im Log (Spalte Op) und im Aktionsprotokoll.
