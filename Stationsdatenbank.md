@@ -1,6 +1,6 @@
 # Stationsdatenbank (Callbuch)
 
-![Stationsdatenbank in der Verwaltung](img/stationsdatenbank.png)
+![Stationsdatenbank in der Verwaltung](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/stationsdatenbank.png)
 
 Die Stationsdatenbank ordnet Rufzeichen einem Locator, ggf. einem Namen und dem **DOK/Ortsverband** zu. Sie liefert die Vorschläge und die Locator-Vorbelegung beim Loggen, die Plausibilitätshinweise und die Kandidaten für den Rundruf.
 

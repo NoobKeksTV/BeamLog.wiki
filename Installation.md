@@ -25,11 +25,11 @@ BeamLog hieß bis Version 0.9 „ContestLogger“. **Umstieg von 0.9.x:** Versio
 
 Beim allerersten Start fragt die Oberfläche nach einem **Admin-Passwort**. Damit werden Stationen und Contests verwaltet; Operatoren brauchen es nicht.
 
-![Erster Start: Admin-Passwort](img/erster-start.png)
+![Erster Start: Admin-Passwort](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/erster-start.png)
 
 Der QR-Code (📱 im Kopf) zeigt die Adresse für Handy und Tablet:
 
-![QR-Code](img/qr-code.png)
+![QR-Code](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/qr-code.png)
 
 ### Optionen
 

@@ -1,6 +1,6 @@
 # Loggen
 
-![Loggen](img/loggen.png)
+![Loggen](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/loggen.png)
 
 ## Das Eingabeformular
 
@@ -26,7 +26,7 @@ Was geloggt werden muss, legt der Contest fest (Verwaltung → Contest → **Aus
 | RST + DOK/OV | DOK erh. (die Nummernfelder sind ausgeblendet) | Köln-Aachen-Contest |
 | RST + Nummer + DOK/OV | Nr geg., Nr erh., DOK erh. | Contests mit beidem |
 
-![Loggen mit DOK](img/loggen-dok.png)
+![Loggen mit DOK](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/loggen-dok.png)
 
 Der DOK wird aus der [Stationsdatenbank](Stationsdatenbank) vorbelegt (grün umrandet), sobald das Rufzeichen bekannt ist, und mit jedem QSO dort gelernt. Die Leertaste springt Rufzeichen → Nr erh. → DOK erh. → Locator; fehlt die Nummer im Contest, direkt zum DOK. Der eigene DOK steht bei der Station in den EDI-Angaben („Eigener DOK/OV bzw. Austausch“) und landet im EDI-Kopf als `PExch`; der empfangene DOK steht in der EDI-QSO-Zeile (Spalte „Exchange received“), im ADIF (`DARC_DOK`, `SRX_STRING`) und in der CSV. Die Statistikzeile zählt die verschiedenen DOKs, die Log-Prüfung warnt bei fehlendem DOK. Das Operator-Fenster zeigt das DOK-Feld statt bzw. neben den Nummern.
 
@@ -44,7 +44,7 @@ Alle Kürzel unter [Tastenkürzel](Tastenkuerzel) oder mit F1 im Programm.
 
 Ein Doppel-QSO wird beim Tippen des Rufzeichens als rotes Banner über dem Formular angezeigt (wie im Operator-Fenster), mit Zeit und Locator des früheren QSOs.
 
-![Dupe-Hinweis](img/loggen-dupe.png)
+![Dupe-Hinweis](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/loggen-dupe.png)
 
 - Zeit in **UTC**, Entfernung nach WinContest-Methode (angefangene km = Punkte), Großfeld, Land (DXCC).
 - **Dupe-Erkennung** je Rufzeichen und Band: Dupes werden gespeichert, zählen aber 0 Punkte und erscheinen durchgestrichen.

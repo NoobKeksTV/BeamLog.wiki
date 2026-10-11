@@ -23,6 +23,6 @@
 
 Die Rohdaten der KST-Verbindung (Verwaltung → Station ✎ → „Rohdaten“) zeigen jede Zeile, die der Server vom ON4KST-Chat erhalten hat:
 
-![KST-Rohdaten](img/kst-rohdaten.png)
+![KST-Rohdaten](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/kst-rohdaten.png)
 
 Logs: Server-Konsole bzw. `journalctl -u beamlog -f`; dort steht auch das Aktionsprotokoll. Die Datenbank liegt in `data/beamlog.db` (portable) bzw. `/opt/beamlog/data/beamlog.db` (Server), Sicherungen daneben in `backup/`.

@@ -2,7 +2,7 @@
 
 Alles in der Verwaltung (Admin).
 
-![Import-Karten in der Verwaltung](img/import.png)
+![Import-Karten in der Verwaltung](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/import.png)
 
 ## WinContest-Ordner (DD3KU) übernehmen
 
@@ -59,7 +59,7 @@ Bereits importierte Listen sind markiert und werden mit „nur noch nicht import
 
 ## Export / Abgabe
 
-![Export / Abgabe](img/export.png)
+![Export / Abgabe](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/export.png)
 
 Verwaltung → **Export / Abgabe** (je Contest):
 

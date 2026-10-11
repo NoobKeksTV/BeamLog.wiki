@@ -1,6 +1,6 @@
 # Statistik
 
-![Statistik](img/statistik.png)
+![Statistik](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/statistik.png)
 
 Der Reiter **Statistik** hat zwei Teile.
 
@@ -16,7 +16,7 @@ Der Reiter **Statistik** hat zwei Teile.
 
 Auf der Karte zeigt jedes gearbeitete Großfeld beim Hovern die Rufzeichen (die ersten zwölf) und beim Klicken alle Rufzeichen mit Locator und Entfernung, sortiert nach Entfernung.
 
-![Großfeld mit Rufzeichen](img/statistik-grossfeld.png)
+![Großfeld mit Rufzeichen](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/statistik-grossfeld.png)
 
 - Kennzahlen: gültige QSOs, Punkte, Großfelder, Länder, Ø km/QSO, Dupes, ODX.
 - **Karte aller QSOs und Großfelder**: jeder QSO-Partner als Punkt, jedes gearbeitete Großfeld als Rechteck mit Beschriftung „JO31 · 33“ (Füllung je nach QSO-Zahl).

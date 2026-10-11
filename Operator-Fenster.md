@@ -2,7 +2,7 @@
 
 Die QSO-Liste zeigt die neuesten QSOs oben. (zweiter Monitor)
 
-![Operator-Fenster](img/operator.png)
+![Operator-Fenster](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/operator.png)
 
 Das Operator-Fenster zeigt dem Funk-Operator nur das Wichtigste, groß und live – während der Logger am anderen Platz eintippt.
 

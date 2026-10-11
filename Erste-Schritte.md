@@ -12,7 +12,7 @@ Jeder Browser meldet sich mit einem Nickname (z. B. „Lars“). Er erscheint im
 
 Verwaltung → **Stationen (global)** → „+ Station“. Hier stehen die Stammdaten eurer Stationen, die ihr bei jedem Contest wieder braucht:
 
-![Station bearbeiten](img/station-bearbeiten.png)
+![Station bearbeiten](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/station-bearbeiten.png)
 
 | Feld | Bedeutung |
 |---|---|
@@ -25,7 +25,7 @@ Verwaltung → **Stationen (global)** → „+ Station“. Hier stehen die Stamm
 
 Verwaltung → **Contests** → „+ Contest“: Name, Beginn und Ende (UTC) und die Häkchenliste der teilnehmenden globalen Stationen.
 
-![Contest anlegen](img/contest-anlegen.png)
+![Contest anlegen](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/contest-anlegen.png)
 
 Jede gewählte Station bekommt im Contest ihr eigenes Log mit eigener laufender Nummer und eigenem KST-Chat. Später lassen sich Stationen mit „+ aufnehmen“ (aus den globalen) oder „+ einmalig“ (nur für diesen Contest) ergänzen.
 

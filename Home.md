@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="img/logo.png" width="96" alt="BeamLog-Logo">
+<img src="https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/logo.png" width="96" alt="BeamLog-Logo">
 
 # BeamLog – Wiki
 
@@ -11,7 +11,7 @@
 [![Video](https://img.shields.io/badge/Video-YouTube-ff0000?logo=youtube&logoColor=white)](https://youtu.be/yvYb6FNvjzA)
 [![Lizenz: GNU AGPLv3](https://img.shields.io/badge/Lizenz-GNU%20AGPLv3-a32d2a)](https://github.com/NoobKeksTV/BeamLog/blob/main/LICENSE)
 
-<a href="https://youtu.be/yvYb6FNvjzA"><img src="img/video-vorschau.jpg" width="720" alt="BeamLog in 1:42 Minuten – Video auf YouTube ansehen"></a>
+<a href="https://youtu.be/yvYb6FNvjzA"><img src="https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/video-vorschau.jpg" width="720" alt="BeamLog in 1:42 Minuten – Video auf YouTube ansehen"></a>
 
 <sub>🎬 <a href="https://youtu.be/yvYb6FNvjzA">Video „BeamLog in 1:42 Minuten“ auf YouTube ansehen</a></sub>
 
@@ -24,7 +24,7 @@ BeamLog (früher „ContestLogger“) basiert auf DD3KU WinContest. Ein kleiner 
 > Admin- und Stations-Passwort: `demo` · Beispiel-Contest mit drei Stationen und QSOs · wird täglich zurückgesetzt.
 > Alles ist für andere Besucher sichtbar – bitte keine echten Logs oder Zugangsdaten eintragen.
 
-![Loggen](img/loggen.png)
+![Loggen](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/loggen.png)
 
 ## Inhalt
 

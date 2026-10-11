@@ -4,15 +4,15 @@ Rechts neben dem Logger sitzt das Chat-Fenster mit drei Reitern: **Chat** (lokal
 
 ## Lokaler Chat
 
-![Chat](img/chat.png)
+![Chat](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/chat.png)
 
 Chat für alle, die am Server angemeldet sind, getrennt je Contest. Der Verlauf liegt auf dem Server und ist nach dem Neuladen oder an einem anderen PC wieder da. Die Anwesenheitsliste im Kopf zeigt, wer gerade an welcher Station sitzt.
 
 ## ON4KST-Chat
 
-![KST](img/chat-kst.png)
+![KST](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/chat-kst.png)
 
-![KST mit Nutzerliste und Nachricht an mich](img/kst-nutzer.png)
+![KST mit Nutzerliste und Nachricht an mich](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/kst-nutzer.png)
 
 Der Server verbindet sich per Telnet mit dem ON4KST-Chat (`www.on4kst.info:23000`) – **je Station eine eigene Verbindung** mit eigenem Login und Raum. Einrichten: Verwaltung → Station bearbeiten → „ON4KST-Chat dieser Station“:
 
@@ -36,7 +36,7 @@ Der KST-Server erlaubt nur ein Kommando (z. B. `/SHOW USER`) pro Minute; Nachric
 
 ## Direktnachrichten (DM)
 
-![DM](img/dm.png)
+![DM](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/dm.png)
 
 Wie ein Messenger: links die Kontakte, sortiert nach letzter Aktivität, rechts das Gespräch. Es zeigt nur Nachrichten zwischen dir und dem Kontakt. Die Eingabe geht automatisch als `/CQ CALL …` an den Kontakt. „+“ legt ein neues Gespräch an. Lesemarken liegen auf dem Server (je Station und Nickname).
 
@@ -46,7 +46,7 @@ Im Gesprächskopf: Klick auf das Rufzeichen oder „→ Log“ übernimmt Call u
 
 ## Rundruf
 
-![Rundruf](img/rundruf.png)
+![Rundruf](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/rundruf.png)
 
 Spricht gezielt KST-Nutzer im Umkreis an, die in diesem Log noch fehlen:
 

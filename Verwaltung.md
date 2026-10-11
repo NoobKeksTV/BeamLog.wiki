@@ -1,6 +1,6 @@
 # Verwaltung
 
-![Verwaltung](img/verwaltung.png)
+![Verwaltung](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/verwaltung.png)
 
 Der Reiter **Verwaltung** ist nur mit Admin-Passwort zugänglich und enthält alle Einstellungen, aufgeteilt in vier Bereiche (der zuletzt geöffnete bleibt gemerkt):
 
@@ -17,12 +17,12 @@ Stammdaten eurer Stationen (Rufzeichen, Locator, Band, Modus, Passwort, KST-Zuga
 ## Contests
 Anlegen (mit Stationsauswahl), bearbeiten (Name, Zeitraum, Notizen, **Wertung**: Punkte je QSO (1 je km oder fester Wert) und Multiplikator (keiner, Großfelder, DOKs, beides) – bei Änderung werden alle QSOs des Contests neu bewertet; **Austausch**: laufende Nummer, DOK/OV oder beides – siehe [Loggen](Loggen#austausch-je-contest-nummer-dok-oder-beides)), archivieren, löschen, „EDI-ZIP“ für alle Bänder. „wählen“ macht den Contest in der Stationsleiste aktiv.
 
-![Contest anlegen mit Austausch](img/contest-austausch.png)
+![Contest anlegen mit Austausch](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/contest-austausch.png)
 
 ## Stationen eines Contests
 Stehen im Contest-Dialog (Contests → ✎) unter den Contest-Daten: ID, Band, Locator, Nummer, Passwortstatus, KST-Login. „+ aufnehmen“ fügt eine globale Station hinzu, „+ einmalig“ eine nur für diesen Contest; je Station ✎ bearbeiten, Nr. setzen, ✕ entfernen (mit allen QSOs).
 
-![Contest bearbeiten mit Stationen](img/contest-bearbeiten.png)
+![Contest bearbeiten mit Stationen](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/contest-bearbeiten.png)
 
 ## Export / Abgabe
 Je Station mit QSO-Zahl und Punkten: EDI (mit Prüfung – öffnet das Prüfergebnis, Download darin), ADIF, CSV, Cabrillo. „Alle Bänder als EDI-ZIP“ zeigt erst, welche Logs die Prüfung bestehen, und lädt dann das ZIP. Siehe [Import und Export](Import-Export).
@@ -41,13 +41,13 @@ Update-Prüfung, Selbst-Aktualisierung, „News anzeigen“ und „Nach neuen su
 
 ## Aktionsprotokoll
 
-![Aktionsprotokoll](img/aktionsprotokoll.png)
+![Aktionsprotokoll](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/aktionsprotokoll.png)
 
 Jede Änderung (QSOs, Stationen, Contests, Importe, Einstellungen, KST, Backups, Exporte, Anmeldungen) mit Zeit, Nutzername, Admin-Kennzeichen und Ergebnis; Passwörter werden maskiert. Suche, Aktualisieren, Download als Textdatei. Die gleichen Zeilen stehen auf der Server-Konsole bzw. im `journalctl`.
 
 ## Externe Rufzeichen-Abfrage
 
-![Externe Rufzeichen-Abfrage](img/rufzeichen-abfrage.png)
+![Externe Rufzeichen-Abfrage](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/rufzeichen-abfrage.png)
 
 HamQTH (kostenlos, aber Account nötig) oder QRZ.com (XML-Abo) für unbekannte Rufzeichen und den Online-Abgleich in der Log-Prüfung. „Testen“ prüft die Zugangsdaten.
 

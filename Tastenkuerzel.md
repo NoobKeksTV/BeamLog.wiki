@@ -2,7 +2,7 @@
 
 Im Programm jederzeit mit **F1** oder dem „?“ im Kopf abrufbar.
 
-![Hilfe](img/hilfe.png)
+![Hilfe](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/hilfe.png)
 
 ## Loggen (Eingabeformular)
 

@@ -18,3 +18,5 @@
 - [Fehlersuche](Fehlersuche)
 
 [⬇ Download](https://github.com/NoobKeksTV/BeamLog/releases/latest) · [Quellcode](https://github.com/NoobKeksTV/BeamLog)
+
+[▶ Video (YouTube)](https://youtu.be/yvYb6FNvjzA) · [🧪 Live-Demo](https://beamlogdemo.lhprinting.de/)

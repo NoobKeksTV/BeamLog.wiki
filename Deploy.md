@@ -56,7 +56,7 @@ automatisch im aktuellen Ordner. Mit `--here` bleibt es auch mit Dienst dort (di
 
 Die Sicherungen des Servers lassen sich in der Verwaltung einsehen und anstoßen:
 
-![Backups auf dem Server](img/backups.png)
+![Backups auf dem Server](https://raw.githubusercontent.com/wiki/NoobKeksTV/BeamLog/img/backups.png)
 
 **Update später:** neues ZIP entpacken und im entpackten Ordner `sudo bash deploy/install.sh --update`. Daten und Einstellungen bleiben erhalten. Alternativ aktualisiert sich der Server selbst über Verwaltung → Updates, siehe [Updates](Updates).
 
