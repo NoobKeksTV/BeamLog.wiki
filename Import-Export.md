@@ -47,10 +47,34 @@ jede veröffentlichte Ergebnisliste zum Anhaken – einzeln, je Contest/Jahrgang
 | IARU-Region-1-UKW-Conteste, Contest-Robot `iaru.oevsv.at` (Ergebnis-CSV je Contest, dazu die Gesamtliste `vhf.csv`) | ab 2019 | Rufzeichen und Locator |
 | IARU-Contest-Robot: **Einzel-Logs** aller Teilnehmer (je Teilnehmer alle QSOs) | ab 2019 | Rufzeichen und Locator aller QSO-Partner – auch Stationen ohne eigenes Log; als „unique“ (vermutlich verhört) oder ungültig markierte QSOs werden ausgelassen. Dauert 10–30 Minuten je Contest. |
 
-Zusammen rund 950 Listen (davon rund 170 mit Einzel-Logs). Die Suche fragt alle Quellen gleichzeitig ab. Der Import läuft im Hintergrund (Fortschrittsbalken, abbrechbar, läuft auch nach dem
-Neuladen der Seite weiter) und lädt bis zu sechs Listen gleichzeitig – je Server höchstens vier Abrufe zugleich, um die Veranstalter
-zu schonen. Die Anzeige zeigt jede gerade laufende Liste mit ihrem Fortschritt.
-Bereits importierte Listen sind markiert und werden mit „nur noch nicht importierte“ übersprungen.
+Zusammen rund 950 Listen (davon rund 170 mit Einzel-Logs). Die Suche fragt alle Quellen gleichzeitig ab. Der Import läuft
+**auf dem Server** im Hintergrund (Fortschrittsbalken, abbrechbar) – die Seite muss dafür nicht offen bleiben; beim nächsten
+Öffnen steht der Stand wieder da. Ein Neustart des Servers bricht ihn ab. Er lädt bis zu sechs Listen gleichzeitig – je Server
+höchstens acht Abrufe zugleich, um die Veranstalter zu schonen. Die Anzeige zeigt jede gerade laufende Liste mit ihrem Fortschritt.
+Bereits importierte Listen sind markiert und werden mit „nur noch nicht importierte“ übersprungen. Das gilt **je Importregel**:
+wurde eine Liste ohne „Stationen ohne Locator neu aufnehmen“ übernommen und ist der Haken jetzt gesetzt, gilt sie wieder als
+offen („wird erneut importiert“) – die Stationen ohne Locator kamen beim ersten Mal ja nicht mit. Listen, in denen gar keine
+Station ohne Locator stand (z. B. alle IARU-Listen), bleiben erledigt.
+
+**Warum dauern Einzel-Logs so lange?** Die Ergebnisliste selbst ist schnell geladen. Für die Einzel-Logs gibt es aber keine
+Gesamtdatei und keine Exportfunktion: der IARU-Contest-Robot liefert jedes Teilnehmer-Log als eigene Seite, und jede Seite rechnet
+er frisch (Gegencheck, Punkte). Gemessen beim September-Contest 2025 (2224 Teilnehmer): die Teilnehmerliste allein ist 2 MB groß
+und braucht rund 20 Sekunden, danach schafft der Robot 3–4,5 Logs pro Sekunde – egal ob BeamLog 8, 16 oder 24 Seiten gleichzeitig
+anfordert (mehr gleichzeitig macht jede einzelne Seite nur langsamer). Das sind knapp 10 Minuten für diesen einen Contest; schneller
+geht es nur auf Kosten des Robots, der mit Erlaubnis des Betreibers abgerufen wird. Die DARC-KW-Einzel-Logs funktionieren genauso
+(ein Cabrillo-Log je Teilnehmer).
+
+Damit nichts doppelt geladen wird, merkt sich BeamLog jedes gelesene Einzel-Log in `data/archive_cache.db` (neben der
+Datenbank, nicht in den Backups; rund 1 KB je Log). Wird ein Import abgebrochen oder der Server neu gestartet, geht es beim
+nächsten Start an derselben Stelle weiter; ein erneuter Import derselben Liste (z. B. nach geänderter Importregel) dauert nur noch
+Sekunden. Die Datei darf jederzeit gelöscht werden – dann wird eben neu geladen. Das Einlesen der danach oft über 100 000 Zeilen
+läuft in einem eigenen Thread, der Server bleibt währenddessen bedienbar. Direkt nach dem Start zeigt die Anzeige „Teilnehmerliste
+laden …“ – die ersten Sekunden bis zum Zähler sind also kein Hänger.
+
+**Automatisch:** Mit „neue Listen täglich übernehmen“ sucht der Server einmal am Tag (erstmals 10 Minuten nach dem Start) in
+allen Quellen nach Listen, die mit den eingestellten Regeln noch nicht übernommen wurden, und importiert sie im Hintergrund.
+„mit Einzel-Logs“ nimmt die Einzel-Log-Quellen dazu (dauert entsprechend), „Stationen ohne Locator neu aufnehmen“ gilt wie
+beim Import von Hand. „Jetzt prüfen“ startet die Suche sofort; daneben steht das Ergebnis des letzten Laufs.
 
 - Neuere Angaben gewinnen (das Datum der Liste zählt); ein älterer Locator bleibt als Alternative erhalten.
 - KW-Listen ergänzen standardmäßig nur den **DOK** bereits bekannter Stationen. Mit „Stationen ohne Locator neu aufnehmen“

@@ -12,7 +12,7 @@
 - [Log-Prüfung](Log-Pruefung)
 - [Stationsdatenbank](Stationsdatenbank)
 - [Flugzeug-Scatter](Flugzeug-Scatter)
-- [CAT und CW](CAT)
+- [CAT](CAT)
 - [Verwaltung](Verwaltung)
 - [Updates](Updates)
 - [Fehlersuche](Fehlersuche)

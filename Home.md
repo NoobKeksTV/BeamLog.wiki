@@ -31,7 +31,7 @@ BeamLog (früher „ContestLogger“) basiert auf DD3KU WinContest. Ein kleiner 
 | Seite | Inhalt |
 |---|---|
 | [Installation](Installation) | Portable Version (Windows, Linux, macOS), Start, Datenordner, Optionen |
-| [Server-Deploy (Debian, nginx, systemd)](Deploy) | Dienst auf einem Debian-Server, nginx, Port 80, Backups, Updates |
+| [Server-Deploy (Debian, nginx, systemd)](Deploy) | `beamlogctl install`: Dienst, nginx, Port 80, Backups – Start, Stopp, Status und Updates mit einem Befehl |
 | [Erste Schritte](Erste-Schritte) | Admin-Passwort, globale Stationen, Contest anlegen, Operatoren freischalten |
 | [Loggen](Loggen) | Eingabe, Vorschläge, Dupe, Entfernung/Richtung, Karte, Bearbeiten, Nummern |
 | [Tastenkürzel](Tastenkuerzel) | Alle Tasten im Logger, Chat und allgemein |
@@ -42,7 +42,7 @@ BeamLog (früher „ContestLogger“) basiert auf DD3KU WinContest. Ein kleiner 
 | [Log-Prüfung](Log-Pruefung) | Was vor der EDI-Abgabe geprüft wird, Online-Abgleich mit HamQTH/QRZ |
 | [Stationsdatenbank](Stationsdatenbank) | Callbuch, Quellen, Export, Abgleich mit dem Repo |
 | [Flugzeug-Scatter](Flugzeug-Scatter) | ADS-B-Ebene auf der Karte (wie AirScout) |
-| [CAT und CW](CAT) | Frequenz vom Funkgerät, CW-Ausgabe über die Bridge |
+| [CAT](CAT) | Frequenz vom Funkgerät über die Bridge |
 | [Verwaltung](Verwaltung) | Alle Einstellungen, Backups, Aktionsprotokoll, Sprachen |
 | [Updates](Updates) | Update-Prüfung, Selbst-Aktualisierung, Was ist neu |
 | [Fehlersuche](Fehlersuche) | Häufige Probleme und Lösungen |

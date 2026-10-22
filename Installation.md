@@ -12,9 +12,10 @@ BeamLog hieß bis Version 0.9 „ContestLogger“. **Umstieg von 0.9.x:** Versio
    | Datei | Zweck |
    |---|---|
    | `BeamLog(.exe)` | Server und Oberfläche – das Hauptprogramm |
-   | `BeamLog-CAT(.exe)` | Bridge zum Funkgerät (Hamlib rigctld / flrig), meldet Frequenz, sendet CW |
+   | `BeamLog-CAT(.exe)` | Bridge zum Funkgerät (Hamlib rigctld / flrig), meldet die Frequenz |
    | `BeamLog-Import(.exe)` | Kommandozeilen-Import eines alten WinContest-Ordners |
    | `start.sh` / `BeamLog-Port8080.bat` | Startskripte |
+   | `beamlogctl` (nur Linux) | ein Befehl für den Server: `install`, `start`, `stop`, `status`, `log`, `update`, siehe [Deploy](Deploy) |
    | `data/` | Datenbank, Backups, eigene Sprachdateien – **das ist alles, was gesichert werden muss** |
    | `.env.example` | Vorlage für dauerhafte Einstellungen (als `.env` daneben ablegen) |
    | `deploy/` (nur Linux) | Dienst- und nginx-Dateien für einen Debian-Server, siehe [Deploy](Deploy) |
@@ -47,8 +48,14 @@ Statt jedes Mal Optionen anzugeben, `.env.example` nach `.env` kopieren (neben d
 Unter Windows im Explorer als `.env.` eingeben (der Punkt am Ende verschwindet) oder in der Eingabeaufforderung
 `copy .env.example .env`; unter macOS/Linux sind Dateien mit Punkt vorne versteckt (`ls -a`, im Finder `⌘⇧.`).
 
+Welche Datei gelesen wird, steht beim Start in der ersten Zeile („Konfiguration: …“); fehlt sie, sagt BeamLog
+„keine .env gefunden“ und nennt die durchsuchten Ordner. Gesucht wird neben dem Programm (portable Version) bzw. im
+aktuellen Ordner und im Programmordner (Quellcode, auch bei `python BeamLog/run.py` aus einem anderen Ordner); auf
+einem Server zuletzt in `/etc/beamlog/.env`. Hat der Windows-Editor die Datei als `.env.txt` gespeichert, benennt
+BeamLog sie beim Start selbst in `.env` um. Nach Änderungen BeamLog neu starten.
+
 > Bis Version 1.0.0 hieß die Datei `beamlog.env`. Eine vorhandene `beamlog.env` benennt BeamLog beim Start
-> automatisch in `.env` um. Auf dem Server holt `install.sh --update` außerdem alles in einen Ordner: `/etc/beamlog/beamlog.env`
+> automatisch in `.env` um. Auf dem Server holt `sudo ./beamlogctl update` außerdem alles in einen Ordner: `/etc/beamlog/beamlog.env`
 > → `/opt/beamlog/.env`, Daten aus `/var/lib/beamlog` → `/opt/beamlog/data`.
 
 
@@ -86,7 +93,20 @@ cd BeamLog
 `requirements.txt`; ändert sich die Datei (z. B. nach `git pull`), wird beim nächsten Start nachinstalliert. Optionen
 gehen durch, z. B. `./start.sh --port 8080`. Danach funktioniert auch `python run.py` – fehlen dem aufrufenden Python
 die Pakete, nimmt `run.py` automatisch `.venv`. Fehlt `python3-venv` (Debian/Ubuntu): `sudo apt install python3-venv`
-oder `sudo bash deploy/install.sh --deps-only` (installiert Systempakete und `.venv`, bleibt im Ordner).
+oder `sudo ./beamlogctl install --deps-only` (installiert Systempakete und `.venv`, bleibt im Ordner).
+
+Im Hintergrund ohne systemd-Dienst (z. B. per SSH oder aus einem Control Panel wie ServerController) – als Dienst mit
+nginx einrichten: `sudo ./beamlogctl install`, siehe [Deploy](Deploy):
+
+```bash
+./beamlogctl start      # startet ./start.sh im Hintergrund, Ausgabe in data/beamlog.log
+./beamlogctl status     # „läuft …“ / „gestoppt …“ mit Grund; Exit-Code 0 = läuft, sonst 1
+./beamlogctl stop       # auch restart, log [ZEILEN] und update (git pull + Neustart)
+```
+
+Der Port kommt aus `$PORT`, sonst aus `PORT=` in der `.env`, sonst 8000. `status` erkennt BeamLog an der Antwort auf
+`/api/info` oder am Prozess aus diesem Ordner – auch eine schon von Hand gestartete Instanz – und beendet die eigene
+Shell nicht.
 
 Von Hand ohne Startskript:
 
